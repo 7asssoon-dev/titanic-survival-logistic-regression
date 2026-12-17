@@ -1,4 +1,4 @@
-# Titanic Survival Prediction — Logistic Regression
+# Titanic Survival Prediction with Logistic Regression
 
 Predicting passenger survival on the Titanic with a plain logistic regression. The notebook goes step by step: look at the data, clean it, explore it, split it before touching any statistic, then compare a dummy baseline against the model, tune the decision threshold and read the coefficients.
 
@@ -15,19 +15,19 @@ Predicting passenger survival on the Titanic with a plain logistic regression. T
 
 The notebook follows this order.
 
-1. **Inspection** — shape, dtypes, missing values, unique values in the text columns, summary statistics, target balance, duplicate check.
-2. **Basic cleaning** — `PassengerId` and `Name` dropped as unique identifiers with no predictive value, then whitespace stripped and text lowercased so values like `Male` and `male ` are not treated as separate categories. These are fixed rules with no statistics behind them, so they run before the split.
-3. **EDA** — histograms and skewness for `Age`, `SibSp`, `Parch` and `Fare`, box plots for outliers, category counts for `Pclass`, `Sex` and `Embarked`, and the class balance.
-4. **Stratified train/test split** — 80/20, giving 712 training rows and 179 test rows, with the class proportions preserved (61.7/38.3 in train, 61.5/38.5 in test). Every statistic-based step after this is fitted on the training set only.
-5. **Missing values** — `Cabin` dropped (77.5% missing in the training set) and `Ticket` dropped (high cardinality, mixed formats), then `Age` imputed with the training median and `Embarked` with the most frequent training category.
-6. **Outlier analysis** — for `Age`, `SibSp`, `Parch` and `Fare`: skewness, IQR outliers and Z-score outliers (`|Z| > 3`), reported as a table. The extreme tails are measured rather than removed, so the baseline model is judged on the data as it is.
-7. **One-hot encoding** — `Sex`, `Embarked` and `Pclass` with `drop="first"` to avoid multicollinearity, fitted on the training set.
-8. **Scaling** — `StandardScaler` on `Age`, `SibSp`, `Parch` and `Fare`, leaving the one-hot columns as 0/1.
-9. **Dummy baseline** — `DummyClassifier(strategy="most_frequent")`, which always predicts the majority class.
-10. **Logistic regression** — `max_iter=1000`, `random_state=42`.
-11. **Evaluation** — accuracy, precision, recall, F1, ROC-AUC, confusion matrix, classification report and ROC curve on the test set.
-12. **Threshold tuning** — precision, recall, F1 and accuracy across thresholds from 0.3 to 0.7.
-13. **Coefficient interpretation** — coefficients and odds ratios per feature, plotted.
+1. **Inspection**: shape, dtypes, missing values, unique values in the text columns, summary statistics, target balance, duplicate check.
+2. **Basic cleaning**: `PassengerId` and `Name` dropped as unique identifiers with no predictive value, then whitespace stripped and text lowercased so values like `Male` and `male ` are not treated as separate categories. These are fixed rules with no statistics behind them, so they run before the split.
+3. **EDA**: histograms and skewness for `Age`, `SibSp`, `Parch` and `Fare`, box plots for outliers, category counts for `Pclass`, `Sex` and `Embarked`, and the class balance.
+4. **Stratified train/test split**: 80/20, giving 712 training rows and 179 test rows, with the class proportions preserved (61.7/38.3 in train, 61.5/38.5 in test). Every statistic-based step after this is fitted on the training set only.
+5. **Missing values**: `Cabin` dropped (77.5% missing in the training set) and `Ticket` dropped (high cardinality, mixed formats), then `Age` imputed with the training median and `Embarked` with the most frequent training category.
+6. **Outlier analysis**: for `Age`, `SibSp`, `Parch` and `Fare`: skewness, IQR outliers and Z-score outliers (`|Z| > 3`), reported as a table. The extreme tails are measured rather than removed, so the baseline model is judged on the data as it is.
+7. **One-hot encoding**: `Sex`, `Embarked` and `Pclass` with `drop="first"` to avoid multicollinearity, fitted on the training set.
+8. **Scaling**: `StandardScaler` on `Age`, `SibSp`, `Parch` and `Fare`, leaving the one-hot columns as 0/1.
+9. **Dummy baseline**: `DummyClassifier(strategy="most_frequent")`, which always predicts the majority class.
+10. **Logistic regression**: `max_iter=1000`, `random_state=42`.
+11. **Evaluation**: accuracy, precision, recall, F1, ROC-AUC, confusion matrix, classification report and ROC curve on the test set.
+12. **Threshold tuning**: precision, recall, F1 and accuracy across thresholds from 0.3 to 0.7.
+13. **Coefficient interpretation**: coefficients and odds ratios per feature, plotted.
 
 ## Results
 
@@ -35,7 +35,7 @@ On the 179 held-out test passengers:
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|---|
-| Dummy baseline (majority class) | 0.6145 | — | — | — | — |
+| Dummy baseline (majority class) | 0.6145 | n/a | n/a | n/a | n/a |
 | Logistic regression (threshold 0.5) | **0.7989** | 0.7797 | 0.6667 | 0.7188 | 0.8436 |
 
 The model beats the baseline by 18 points of accuracy, and ROC-AUC 0.84 says it separates the two classes well across thresholds.
